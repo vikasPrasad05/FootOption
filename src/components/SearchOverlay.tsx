@@ -5,11 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { PRODUCTS, formatINR } from "@/data/products";
+import { PRODUCTS, formatINR, type Product } from "@/data/products";
+import { loadAdminProducts } from "@/data/adminStore";
 
 export function SearchOverlay() {
   const { isSearchOpen, closeSearch } = useStore();
   const [query, setQuery] = useState("");
+  const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
+
+  useEffect(() => {
+    const sync = () => setCatalog(loadAdminProducts());
+    sync();
+    window.addEventListener("footoption:store-updated", sync);
+    return () => window.removeEventListener("footoption:store-updated", sync);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -23,17 +32,17 @@ export function SearchOverlay() {
 
   const q = query.trim().toLowerCase();
   const results = q
-    ? PRODUCTS.filter(
+    ? catalog.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.notes.some((n) => n.toLowerCase().includes(q)) ||
           p.category.toLowerCase().includes(q) ||
           (p.tagline && p.tagline.toLowerCase().includes(q))
       )
-    : PRODUCTS.slice(0, 6);
+    : catalog.slice(0, 6);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0B0B0B]/95 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-md overflow-y-auto text-[#111111]">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-10 py-8">
         <div className="flex items-center justify-between pb-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-4 flex-1">
@@ -75,7 +84,7 @@ export function SearchOverlay() {
                   onClick={closeSearch}
                   className="group block border border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--accent-gold)] transition-colors"
                 >
-                  <div className="relative aspect-square overflow-hidden bg-[#161616]">
+                  <div className="relative aspect-square overflow-hidden bg-[#F4F3EF]">
                     <Image
                       src={product.primaryImage}
                       alt={product.name}

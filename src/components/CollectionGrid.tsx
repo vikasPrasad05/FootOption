@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { Product } from "@/data/products";
+import { loadAdminProducts } from "@/data/adminStore";
 import { ProductCard } from "./ProductCard";
 
 const FILTER_TABS = [
@@ -21,16 +22,28 @@ export function CollectionGrid({
   products: Product[];
   showCategoryFilters?: boolean;
 }) {
+  const [liveProducts, setLiveProducts] = useState<Product[]>(products);
   const [activeCategory, setActiveCategory] = useState("all");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">(
     "featured"
   );
 
+  useEffect(() => {
+    if (!showCategoryFilters) {
+      setLiveProducts(products);
+      return;
+    }
+    const sync = () => setLiveProducts(loadAdminProducts());
+    sync();
+    window.addEventListener("footoption:store-updated", sync);
+    return () => window.removeEventListener("footoption:store-updated", sync);
+  }, [products, showCategoryFilters]);
+
   const filtered = useMemo(() => {
     const base =
       activeCategory === "all"
-        ? products
-        : products.filter((p) => p.category === activeCategory);
+        ? liveProducts
+        : liveProducts.filter((p) => p.category === activeCategory);
 
     if (sortBy === "price-asc") {
       return [...base].sort((a, b) => a.price - b.price);
@@ -39,7 +52,7 @@ export function CollectionGrid({
       return [...base].sort((a, b) => b.price - a.price);
     }
     return base;
-  }, [products, activeCategory, sortBy]);
+  }, [liveProducts, activeCategory, sortBy]);
 
   return (
     <div>

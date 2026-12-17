@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { Product } from "@/data/products";
+import { INITIAL_SETTINGS, loadStoreSettings } from "@/data/adminStore";
 
 export interface CartItem {
   product: Product;
@@ -37,6 +38,9 @@ export const FREE_SHIPPING_THRESHOLD = 4999;
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState(
+    INITIAL_SETTINGS.freeShippingThreshold
+  );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isInnerCircleOpen, setIsInnerCircleOpen] = useState(false);
@@ -50,7 +54,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage errors
     }
+    const syncSettings = () => {
+      setFreeShippingThreshold(loadStoreSettings().freeShippingThreshold);
+    };
+    syncSettings();
+    window.addEventListener("footoption:store-updated", syncSettings);
     setHydrated(true);
+    return () =>
+      window.removeEventListener("footoption:store-updated", syncSettings);
   }, []);
 
   useEffect(() => {
@@ -111,7 +122,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         cart,
         totalItems,
         subtotal,
-        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+        freeShippingThreshold,
         isCartOpen,
         isSearchOpen,
         isInnerCircleOpen,

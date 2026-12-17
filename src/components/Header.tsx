@@ -41,6 +41,8 @@ export function Header() {
 
   const solidBg = !isHome || scrolled;
 
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <header className="fixed top-0 left-0 right-0 z-40">
       <AnnouncementBar />
@@ -48,8 +50,8 @@ export function Header() {
       <div
         className={`transition-colors duration-300 border-b ${
           solidBg
-            ? "bg-[#0B0B0B]/95 backdrop-blur-md border-[var(--border)]"
-            : "bg-gradient-to-b from-[#0B0B0B]/80 to-transparent border-transparent"
+            ? "bg-[#FFFFFF]/95 backdrop-blur-md border-[var(--border)]"
+            : "bg-white/75 backdrop-blur-sm border-transparent"
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-4">
@@ -170,14 +172,13 @@ export function Header() {
               <Search className="w-[18px] h-[18px]" />
             </button>
 
-            <button
-              type="button"
-              onClick={openInnerCircle}
+            <Link
+              href="/account"
               className="hidden sm:inline-flex p-2 text-[var(--text)] hover:text-[var(--accent-gold)] transition-colors"
-              aria-label="Log in / The Inner Circle"
+              aria-label="My Orders & Account"
             >
               <User className="w-[18px] h-[18px]" />
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -284,6 +285,18 @@ export function Header() {
                   className="text-xs tracking-[0.14em] uppercase py-1"
                 >
                   The Inner Circle
+                </Link>
+                <Link
+                  href="/account"
+                  className="text-xs tracking-[0.14em] uppercase py-1"
+                >
+                  My Orders &amp; Account
+                </Link>
+                <Link
+                  href="/track-order"
+                  className="text-xs tracking-[0.14em] uppercase py-1"
+                >
+                  Track Order
                 </Link>
               </div>
             </div>

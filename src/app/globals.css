@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg:            #0B0B0B;
-  --bg-elevated:   #141414;
-  --surface-light: #F5F1EA;
-  --text:          #F5F1EA;
-  --text-muted:    #A8A39A;
-  --accent-gold:   #C9A45C;
-  --border:        rgba(245, 241, 234, 0.14);
+  --bg:            #FFFFFF;
+  --bg-elevated:   #F7F6F3;
+  --surface-light: #0B0B0B;
+  --text:          #111111;
+  --text-muted:    #666666;
+  --accent-gold:   #9E7B34;
+  --border:        rgba(17, 17, 17, 0.12);
   --announce-bg:   #C9A45C;
   --announce-text: #0B0B0B;
 

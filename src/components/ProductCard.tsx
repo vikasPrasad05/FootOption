@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Single Product Image — Full Shoe Visible */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative aspect-square w-full overflow-hidden bg-[#161616] block"
+        className="relative aspect-square w-full overflow-hidden bg-[#F4F3EF] block"
       >
         <Image
           src={product.primaryImage}

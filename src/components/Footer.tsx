@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 
 const FOOTER_COLUMNS = [
@@ -21,7 +22,9 @@ const FOOTER_COLUMNS = [
       { label: "Know FootOption", href: "/pages/know-footoption" },
       { label: "New Launch", href: "/pages/face-to-face" },
       { label: "The Inner Circle", href: "/pages/loyalty-account" },
+      { label: "Track Order", href: "/track-order" },
       { label: "Shop All", href: "/collections/shop-all" },
+      { label: "Admin Console", href: "/admin" },
     ],
   },
   {
@@ -37,9 +40,12 @@ const FOOTER_COLUMNS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [openAcc, setOpenAcc] = useState<string | null>(null);
+
+  if (pathname.startsWith("/admin")) return null;
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +55,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0B0B0B] border-t border-[var(--border)] pt-16 pb-10">
+    <footer className="bg-[#FFFFFF] text-[#111111] border-t border-[var(--border)] pt-16 pb-10">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
         {/* Top Row: THE ONE & ONLY + Email Input */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-[var(--border)]">

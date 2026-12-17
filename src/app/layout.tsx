@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0B0B0B] text-[#F5F1EA]">
+      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#111111]">
         <StoreProvider>
           <a href="#MainContent" className="skip-link">
             Skip to content

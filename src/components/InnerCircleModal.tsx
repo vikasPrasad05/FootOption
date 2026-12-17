@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Check, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { recordInnerCircleMember } from "@/data/adminStore";
 
 export function InnerCircleModal() {
   const { isInnerCircleOpen, closeInnerCircle } = useStore();
@@ -25,6 +26,7 @@ export function InnerCircleModal() {
       return;
     }
     setError("");
+    recordInnerCircleMember(digits);
     setSubmitted(true);
   };
 

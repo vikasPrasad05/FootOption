@@ -45,7 +45,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           ))}
         </div>
 
-        <div className="relative flex-1 aspect-square bg-[#141414] border border-[var(--border)] overflow-hidden">
+        <div className="relative flex-1 aspect-square bg-[#F4F3EF] border border-[var(--border)] overflow-hidden">
           <Image
             src={selectedImage}
             alt={product.name}
