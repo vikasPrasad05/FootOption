@@ -1,69 +1,116 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  FLAGSHIP_BANNER_ORDER,
+  getProductBySlug,
+  type Product,
+} from "@/data/products";
+import { ProductRail } from "@/components/ProductRail";
+import { FeatureBanner } from "@/components/FeatureBanner";
+import { JustArrivedSection } from "@/components/JustArrivedSection";
 
-export default function Home() {
+export default function HomePage() {
+  const bannerProducts = FLAGSHIP_BANNER_ORDER.map((slug) =>
+    getProductBySlug(slug)
+  ).filter((p): p is Product => Boolean(p));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="w-full">
+      {/* 1. Full-Screen Cinematic Hero */}
+      <section className="relative w-full h-[100svh] min-h-[640px] flex items-end justify-center overflow-hidden border-b border-[var(--border)]">
+        <div className="absolute inset-0 bg-[#FFFFFF]">
+          <Image
+            src="/hero-banner.jpg"
+            alt="FootOption Flagship Lineup"
+            fill
+            priority
+            className="object-cover object-center"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 lg:px-10 pb-10 sm:pb-14 text-center reveal-up">
+          <Link
+            href="/collections/shop-all"
+            className="inline-block text-xs tracking-[0.22em] uppercase text-[#0B0B0B] font-medium border-b border-[#0B0B0B] pb-1.5 hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            Discover
+          </Link>
+        </div>
+      </section>
+
+      {/* 2. Just Arrived (Bold move. Calm finish.) */}
+      <JustArrivedSection />
+
+      {/* 3. Product Rail / Carousel (6 Flagship Silhouettes) */}
+      <ProductRail />
+
+      {/* 4. Alternating Fragrance-Style Feature Banners */}
+      {bannerProducts
+        .filter((p) => p.slug !== "noble" && p.slug !== "gambit")
+        .map((product, idx) => {
+          const isThrone = product.slug === "throne";
+          const isOrion = product.slug === "orion";
+          const isRegal = product.slug === "regal";
+          const isCrest = product.slug === "crest";
+          return (
+            <FeatureBanner
+              key={product.id}
+              product={product}
+              align={
+                isThrone || isOrion || isCrest
+                  ? "right"
+                  : isRegal
+                    ? "left"
+                    : idx % 2 === 0
+                      ? "left"
+                      : "right"
+              }
+              verticalAlign={
+                isThrone || isOrion || isCrest || isRegal ? "top" : "center"
+              }
+              imageFit={isThrone || isCrest ? "contain" : "cover"}
+              naturalHeight={isOrion}
+              theme={isOrion || isCrest ? "light" : "dark"}
+              bannerImage={
+                isThrone
+                  ? "/throne-banner.png"
+                  : isOrion
+                    ? "/orion-banner.jpg"
+                    : isRegal
+                      ? "/regal-banner.jpg"
+                      : isCrest
+                        ? "/crest-banner.png"
+                        : undefined
+              }
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          );
+        })}
+
+      {/* 5. Brand Banner */}
+      <section className="relative w-full min-h-[85vh] lg:min-h-[95vh] flex items-center overflow-hidden">
+        <Image
+          src="/brand-banner.jpg"
+          alt="Know FootOption"
+          fill
+          className="object-cover object-[center_72%]"
+        />
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 lg:px-10 py-24">
+          <div className="max-w-2xl">
+            <p className="text-[10px] tracking-[0.26em] uppercase text-[#0B0B0B] font-semibold mb-4">
+              THE HOUSE
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl tracking-[0.08em] uppercase leading-tight mb-8 text-[#0B0B0B]">
+              Power isn&apos;t inherited. It&apos;s walked.
+            </h2>
+            <Link
+              href="/pages/know-footoption"
+              className="inline-flex items-center justify-center h-12 px-7 text-xs font-medium tracking-[0.14em] uppercase border border-[#0B0B0B] text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#F5F1EA] transition-colors"
+            >
+              KNOW FOOTOPTION
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
